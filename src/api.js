@@ -1,5 +1,4 @@
 
-```jsx
 import axios from "axios";
 
 const API = axios.create({
@@ -18,4 +17,3 @@ export const deleteEmployee = (id) =>
   API.delete(`/employees/${id}`);
 
 export default API;
-```
