@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 import {
-  BrowserRouter,
+  HashRouter,
   Routes,
   Route,
   NavLink,
@@ -32,7 +32,6 @@ function DashboardLayout({ children }) {
 
   return (
     <div className="flex min-h-screen bg-slate-100">
-
       <aside className="w-64 shrink-0 bg-slate-900 p-5 text-white">
         <h1 className="mb-10 text-xl font-bold text-purple-300">
           EMS Dashboard
@@ -60,7 +59,6 @@ function DashboardLayout({ children }) {
       </aside>
 
       <div className="min-w-0 flex-1">
-
         <header className="flex items-center justify-between bg-white px-8 py-5 shadow-sm">
           <h2 className="text-xl font-semibold text-slate-800">
             Employee Management System
@@ -74,7 +72,6 @@ function DashboardLayout({ children }) {
         <main className="p-6 md:p-8">
           {children}
         </main>
-
       </div>
     </div>
   );
@@ -97,7 +94,6 @@ function HomePage({ employees }) {
       </p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
         <div className="rounded-xl bg-white p-6 shadow-sm">
           <p className="text-sm text-slate-500">Total Employees</p>
           <h2 className="mt-3 text-4xl font-bold text-purple-600">
@@ -121,7 +117,6 @@ function HomePage({ employees }) {
             Employee data loaded from backend
           </p>
         </div>
-
       </div>
 
       <div className="mt-8 rounded-xl bg-white p-6 shadow-sm">
@@ -130,7 +125,6 @@ function HomePage({ employees }) {
         </h2>
 
         <div className="mt-5 flex flex-wrap gap-4">
-
           <NavLink
             to="/employees"
             className="rounded-lg bg-purple-600 px-5 py-3 text-white transition hover:bg-purple-700"
@@ -144,7 +138,6 @@ function HomePage({ employees }) {
           >
             + Add Employee
           </NavLink>
-
         </div>
       </div>
     </div>
@@ -271,9 +264,7 @@ function AppContent() {
       ]);
 
       alert("Employee added successfully!");
-
       navigate("/employees");
-
     } catch (error) {
       console.error("Error adding employee:", error);
       alert("Could not add employee.");
@@ -297,9 +288,7 @@ function AppContent() {
       );
 
       alert("Employee updated successfully!");
-
       navigate("/employees");
-
     } catch (error) {
       console.error("Error updating employee:", error);
       alert("Could not update employee.");
@@ -322,7 +311,6 @@ function AppContent() {
       );
 
       alert("Employee deleted successfully!");
-
     } catch (error) {
       console.error("Error deleting employee:", error);
       alert("Could not delete employee.");
@@ -337,7 +325,6 @@ function AppContent() {
   return (
     <DashboardLayout>
       <Routes>
-
         <Route
           path="/"
           element={<HomePage employees={employees} />}
@@ -356,9 +343,7 @@ function AppContent() {
 
         <Route
           path="/employees/add"
-          element={
-            <AddEmployeePage addEmployee={addEmployee} />
-          }
+          element={<AddEmployeePage addEmployee={addEmployee} />}
         />
 
         <Route
@@ -385,7 +370,6 @@ function AppContent() {
           path="*"
           element={<PlaceholderPage title="Page Not Found" />}
         />
-
       </Routes>
     </DashboardLayout>
   );
@@ -394,9 +378,9 @@ function AppContent() {
 // APP ENTRY COMPONENT
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <AppContent />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
